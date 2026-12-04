@@ -4916,12 +4916,12 @@ __metadata:
   linkType: hard
 
 "node-html-parser@npm:^9.0.0":
-  version: 9.0.7
-  resolution: "node-html-parser@npm:9.0.7"
+  version: 9.0.10
+  resolution: "node-html-parser@npm:9.0.10"
   dependencies:
     css-select: "npm:^5.1.0"
     entities: "npm:^8.0.0"
-  checksum: 10c0/f9ba9e4d840e8c408d6aac1d384f435e6aa09e34a7a5b6a1773e6926b0aaa36d428dd2a2eb9a45de88b6f44db42efc86d59ce22f6d71bb2a219debfe135dce88
+  checksum: 10c0/9d36e21e76e2b808eb84ce23112ec3e30be38133c218b0a0fa5424692e9a3037445ae82769196dee2a46f5c90bee2816bd2420318e3f4f20a6ca4df3682d50c0
   languageName: node
   linkType: hard
 
