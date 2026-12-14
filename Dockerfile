@@ -5,6 +5,10 @@ COPY --from=node24 /usr/local/bin/node /usr/local/bin/node
 COPY --from=node24 /usr/local/lib/node_modules/corepack/ /usr/local/lib/node_modules/corepack/
 RUN ln -sf ../lib/node_modules/corepack/dist/corepack.js /usr/local/bin/corepack && corepack enable
 
+# The harness uses Python to generate and verify synthetic CCD workbooks.
+RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /rpx-xui-e2e-tests/
 
 COPY package.json yarn.lock .yarnrc.yml ./
