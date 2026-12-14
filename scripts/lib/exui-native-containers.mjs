@@ -63,8 +63,8 @@ export function nativeRuntimeImages(platform) {
 export function nativeBrowserDonor(platform) {
   assert(["linux/arm64", "linux/amd64"].includes(platform), "UNSUPPORTED_NATIVE_PLATFORM");
   const [manifestDigest, configDigest] = platform === "linux/arm64"
-    ? ["sha256:ccf917390e8eea6cad2bb493313b9d8db2856ed41c24db0a6727eacc766fd273", "sha256:197b5df7a4651a463469f0e5473b59c0284f3802d915de304f1aeeb39ec03874"]
-    : ["sha256:bc4fbb329a25287ed23e9216c97063646abdd1bf2da669a9895fa3e2078b2302", "sha256:494de4cdb8f7edd16c6512c8bcae447cc477248c5b1c5d458b9fe85c67b04edf"];
+    ? ["sha256:c1fb3770019231be1c20b1c336c79af0ab611759a45e30923f9cbaeb50d73d1c", "sha256:aa1ee4de01ddf60991cff020fa971382154331b99d184a3f05189830f3d4f4b2"]
+    : ["sha256:53d5d5e3cd8179ce4918b00797931f5bc2c4ea4963349bef423e6d43628308e9", "sha256:4a2f204daed3246485dcb89b1acf670414e59dbd51aa4e8a49471e9eebcf15bd"];
   return { reference: `mcr.microsoft.com/playwright@${manifestDigest}`, manifestDigest, configDigest };
 }
 export function assertNativeRuntimeImage(info, pin, platform) {

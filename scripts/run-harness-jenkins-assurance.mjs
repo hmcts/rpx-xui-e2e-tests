@@ -309,9 +309,9 @@ export async function prepareBrowserCache(privateRoot, platform, { runCommand = 
   assertNativeRuntimeImage(inspected[0], donor, platform);
   const playwrightVersion = JSON.parse(fs.readFileSync(path.join(ROOT, "node_modules/playwright-core/package.json"))).version;
   const browsers = JSON.parse(fs.readFileSync(path.join(ROOT, "node_modules/playwright-core/browsers.json")));
-  assert.equal(playwrightVersion, "1.65.0", "NATIVE_BROWSER_DONOR_VERSION_MISMATCH");
+  assert.equal(playwrightVersion, "1.66.0", "NATIVE_BROWSER_DONOR_VERSION_MISMATCH");
   const revision = browsers.browsers.find(item => item.name === "chromium-headless-shell")?.revision;
-  assert.equal(revision, "1254", "NATIVE_BROWSER_DONOR_REVISION_MISMATCH");
+  assert.equal(revision, "1259", "NATIVE_BROWSER_DONOR_REVISION_MISMATCH");
   const browserCache = path.join(privateRoot, "browser-cache");
   fs.mkdirSync(browserCache, { mode: 0o700 });
   runCommand(

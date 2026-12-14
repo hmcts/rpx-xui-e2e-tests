@@ -106,7 +106,7 @@ exports.resealComplexHeaders=async(g,tokenFor)=>{
  return g.read();
 };
 
-// Reuse the unchanged complete sibling fixture factories with a current 1.65
+// Reuse the unchanged complete sibling fixture factories with a current Playwright
 // main fixture. Only their upstream test-data factory is replaced; production
 // capture, raw readers and comparators remain the real implementations.
 async function currentMandatoryMain(t){

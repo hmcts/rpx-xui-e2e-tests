@@ -113,7 +113,7 @@ async function preparation() {
     },
     './exui-candidate-runtime.mjs': { HARNESS_SOURCE_FILES: ['synthetic-source.mjs'], effectiveCandidateConfiguration: () => ({ digest: pin }) },
     './exui-ccd-browser-runtime.mjs': { CCD_HARNESS_SOURCE_FILES: ['synthetic-source.mjs'] },
-    './exui-harness-dependencies.mjs': { verifyHarnessDependencies: async () => ({ digest: pin, playwrightVersion: '1.65.0' }) },
+    './exui-harness-dependencies.mjs': { verifyHarnessDependencies: async () => ({ digest: pin, playwrightVersion: '1.66.0' }) },
     './exui-configuration-catalogue.mjs': { assertCandidateConfigurationSources: () => events.push('source-checked') },
     './exui-ccd-runtime.mjs': { ccdImagePins: () => ({ data: { reference: 'ccd-ref', manifestDigest: pin } }), assertCcdImageIdentity: () => undefined },
     './exui-oci-runtime.mjs': { ARM64_BROWSER_RUNTIME: 'browser-ref', assertBrowserRuntime: () => undefined, assertReadOnlyMountIsolation: () => events.push('isolation-checked'), browserExecutable: () => 'chromium' },

@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+.yarn/cache
+.yarn/install-state.gz
+.yarn/unplugged
+.harness-build-self-check
+.sessions
+functional-output
+playwright-report
+test-results

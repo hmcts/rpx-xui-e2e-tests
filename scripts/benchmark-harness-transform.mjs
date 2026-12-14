@@ -43,7 +43,8 @@ export function benchmark() {
   const cli = path.join(repository, 'node_modules/@playwright/test/cli.js');
   const common = ['test', '-c', 'playwright.harness-support.config.ts', '--reporter=json', '--workers=1'];
   const version = JSON.parse(readFileSync(path.join(repository, 'node_modules/playwright/package.json'))).version;
-  assert.equal(version, '1.65.0');
+  const manifest = JSON.parse(readFileSync(path.join(repository, 'package.json')));
+  assert.equal(version, manifest.devDependencies['@playwright/test']);
   function run(label, cache, list = false) {
     assertUnchanged();
     const runOutput = path.join(output, label);
