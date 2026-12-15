@@ -4707,12 +4707,12 @@ __metadata:
   linkType: hard
 
 "node-html-parser@npm:^9.0.0":
-  version: 9.0.20
-  resolution: "node-html-parser@npm:9.0.20"
+  version: 9.0.21
+  resolution: "node-html-parser@npm:9.0.21"
   dependencies:
     css-select: "npm:^7.0.0"
     entities: "npm:^8.0.0"
-  checksum: 10c0/bd81e31bf4345ce718d910389f0ecd291b63ccc6a2a15ecb15ce0794261d7404f066435160fe29767806488b6938e54979fcc7d6e64658612661c89f1a312a2c
+  checksum: 10c0/2ed91be07c63929526b368ac950a9226f8263962e9b128181917d9805047699acb1026231ca3d2f7bb6db31783164cb9efbd7b89a24838368a097a17330590e1
   languageName: node
   linkType: hard
 
