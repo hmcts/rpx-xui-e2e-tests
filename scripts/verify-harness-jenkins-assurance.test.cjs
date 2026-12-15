@@ -338,11 +338,11 @@ test('pin pull diagnostics distinguish network causes without exposing output', 
   ]) assert.equal(classifyPinPullFailure(message), expected);
 });
 
-test('browser donor pins match the observed official 1.65 platform manifests while tools pins stay fixed',async()=>{
+test('browser donor pins match the observed official 1.66.0 platform manifests while tools pins stay fixed',async()=>{
  const {nativeBrowserDonor,nativeRuntimeImages}=await import('./lib/exui-native-containers.mjs');
  const pins=[
-  ['linux/arm64','ccf917390e8eea6cad2bb493313b9d8db2856ed41c24db0a6727eacc766fd273','197b5df7a4651a463469f0e5473b59c0284f3802d915de304f1aeeb39ec03874'],
-  ['linux/amd64','bc4fbb329a25287ed23e9216c97063646abdd1bf2da669a9895fa3e2078b2302','494de4cdb8f7edd16c6512c8bcae447cc477248c5b1c5d458b9fe85c67b04edf'],
+  ['linux/arm64','c1fb3770019231be1c20b1c336c79af0ab611759a45e30923f9cbaeb50d73d1c','aa1ee4de01ddf60991cff020fa971382154331b99d184a3f05189830f3d4f4b2'],
+  ['linux/amd64','53d5d5e3cd8179ce4918b00797931f5bc2c4ea4963349bef423e6d43628308e9','4a2f204daed3246485dcb89b1acf670414e59dbd51aa4e8a49471e9eebcf15bd'],
  ];
  for(const [platform,manifest,config]of pins){
   assert.deepEqual(nativeBrowserDonor(platform),{reference:`mcr.microsoft.com/playwright@sha256:${manifest}`,manifestDigest:`sha256:${manifest}`,configDigest:`sha256:${config}`});
@@ -352,7 +352,7 @@ test('browser donor pins match the observed official 1.65 platform manifests whi
  assert.throws(()=>nativeBrowserDonor('linux/ppc64le'),/UNSUPPORTED_NATIVE_PLATFORM/);
 });
 
-function fakeBrowser(root, platform, { revision = '1254', executable = true, architecture = platform } = {}) {
+function fakeBrowser(root, platform, { revision = '1259', executable = true, architecture = platform } = {}) {
  const relative = `chromium_headless_shell-${revision}/chrome-headless-shell-${platform === 'linux/arm64' ? 'linux-arm64' : 'linux64'}/chrome-headless-shell`;
  const file = path.join(root, 'browser-cache', relative);
  fs.mkdirSync(path.dirname(file), {recursive:true});
@@ -383,7 +383,7 @@ for(const platform of ['linux/amd64','linux/arm64']) test(`browser donor copy ve
  assert.equal(browser,path.join(root,'browser-cache'));assert.equal(fs.statSync(browser).mode&0o777,0o755);
  assert.equal(fs.statSync(root).mode&0o777,0o700);
  const receipt=JSON.parse(fs.readFileSync(path.join(root,'browser-cache-receipt.json')));
- assert.equal(receipt.platform,platform);assert.equal(receipt.playwrightVersion,'1.65.0');assert.equal(receipt.revision,'1254');
+ assert.equal(receipt.platform,platform);assert.equal(receipt.playwrightVersion,'1.66.0');assert.equal(receipt.revision,'1259');
  assert.equal(receipt.kind,'browser-cache-preparation');
  assert.deepEqual(receipt.donor,pin);assert.equal(receipt.executableBytes,20);
  const {digestCandidateTree}=await import('./lib/exui-candidate-artifact.mjs');assert.equal(receipt.cacheDigest,await digestCandidateTree(browser));
@@ -400,7 +400,7 @@ test('browser donor rejects wrong platform, identity, revision and missing execu
   await assert.rejects(prepareBrowserCache(root,platform,{runCommand:(_command,args)=>{
    if(args[0]==='image')return JSON.stringify([{Id:fault==='digest'?'sha256:wrong':pin.configDigest,Os:'linux',Architecture:fault==='platform'?'arm64':'amd64',RepoDigests:fault==='provenance'?[]:[pin.reference]}]);
    copied=true;
-   if(fault!=='missing')fakeBrowser(root,platform,{revision:fault==='revision'?'1248':'1254',executable:fault!=='not-executable',architecture:fault==='binary-platform'?'linux/arm64':platform});
+   if(fault!=='missing')fakeBrowser(root,platform,{revision:fault==='revision'?'1248':'1259',executable:fault!=='not-executable',architecture:fault==='binary-platform'?'linux/arm64':platform});
   }}),reason);
   assert.equal(copied,!['platform','digest','provenance'].includes(fault));
   assert.equal(fs.existsSync(path.join(root,'browser-cache-receipt.json')),false);

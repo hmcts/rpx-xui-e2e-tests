@@ -121,7 +121,7 @@ test("hook/fixture ancestry and arbitrary API metadata stay excluded; skipped an
   assert.equal(got.stages[0].outcome, "skipped");
   assert(!JSON.stringify(got).includes("PRIVATE"));
 });
-test("actual browser-free Playwright1.65 events preserve completed/skipped/error stages and existing failure attribution", (t) => {
+test("actual browser-free Playwright events preserve completed/skipped/error stages and existing failure attribution", (t) => {
   const fs = require("node:fs"),
     path = require("node:path"),
     os = require("node:os"),
@@ -217,7 +217,7 @@ test("actual browser-free Playwright1.65 events preserve completed/skipped/error
   const [scalar,missingScalar]=raw.tests.slice(8);
   assert.equal(scalar.failureId,'nested-persistence');assert.equal(scalar.businessScalars.scalars.recipientCount.value,1);assert.equal(scalar.businessScalars.scalars.emailAddressPresent.value,false);assert.equal(missingScalar.businessScalars.availability,'unavailable');
   const measuredIa=raw.tests[10];assert.equal(measuredIa.failureId,'organisation-scope');assert.deepEqual(measuredIa.businessScalars.scalars.visibleServices.value,['IA','CIVIL']);assert.equal(measuredIa.businessScalars.scalars.responseStatus.state,'not-reached');
-  assert.equal(require("@playwright/test/package.json").version, "1.65.0");
+  assert.equal(require("@playwright/test/package.json").version, "1.66.0");
 });
 test("finite stage catalogue covers exactly the current core baseline and mutation proof inventory", async () => {
   const { getReleasePolicy } = await import("./lib/exui-release-policy.mjs");
