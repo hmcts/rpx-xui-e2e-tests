@@ -52,6 +52,19 @@ test('standalone image creates clean source-bound Git metadata without copying t
   }
 });
 
+test('Docker context excludes Git-ignored reports, logs, plans, and audit outputs', () => {
+  const dockerignore = readFileSync('.dockerignore', 'utf8').split(/\r?\n/);
+  for (const entry of [
+    'coverage', 'reports', 'docs', '*.log', '**/*.log', 'framework_plan.md',
+    'execplan-ui-idle-waits.md', 'execplan-ui-tests-porting.md',
+    'securebydesign-ui-tests-porting.md', 'PLAN.md', 'RESULT.md', 'TODO.md',
+    '.yarn_dependencies_installed', 'security.sh', 'version', 'prettyPrintAudit.sh',
+    'transform-v4-to-v3-audit.cjs', 'yarn-audit-*', 'sorted-yarn-audit-*',
+    'unneeded_suppressions', 'new_vulnerabilities', 'active_suppressions',
+    '.playwright-cli', '.worktrees',
+  ]) assert.ok(dockerignore.includes(entry), `Docker context must exclude ${entry}`);
+});
+
 test('the Build lint command requires Harness support checks and preserves their failure before downstream checks', () => {
   const lint = JSON.parse(readFileSync('package.json', 'utf8')).scripts.lint;
   const directory = mkdtempSync(join(tmpdir(), 'harness-build-lint-'));
