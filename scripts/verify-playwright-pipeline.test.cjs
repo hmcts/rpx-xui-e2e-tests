@@ -55,6 +55,8 @@ test('standalone image creates clean source-bound Git metadata without copying t
 test('Docker context excludes Git-ignored reports, logs, plans, and audit outputs', () => {
   const dockerignore = readFileSync('.dockerignore', 'utf8').split(/\r?\n/);
   for (const entry of [
+    '.DS_Store', '.pnp.*', '.yarn/build-state.yml', '.yarn/plugins',
+    '.yarn/releases', '.yarn/sdks', 'playwright-junit.xml',
     'coverage', 'reports', 'docs', '*.log', '**/*.log', 'framework_plan.md',
     'execplan-ui-idle-waits.md', 'execplan-ui-tests-porting.md',
     'securebydesign-ui-tests-porting.md', 'PLAN.md', 'RESULT.md', 'TODO.md',
