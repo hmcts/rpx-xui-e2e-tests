@@ -18,6 +18,40 @@ test('ESLint excludes generated Harness candidate artifacts', () => {
   assert.match(config, /"functional-output"/);
 });
 
+test('standalone image creates clean source-bound Git metadata without copying the host repository', () => {
+  const dockerfile = readFileSync('Dockerfile', 'utf8');
+  assert.match(readFileSync('.dockerignore', 'utf8'), /^\.git$/m);
+  assert.match(dockerfile, /apt-get install[^\n]*python3[\s\\\n]+git/);
+  const copySource = dockerfile.indexOf('COPY . .');
+  const initialiseGit = dockerfile.indexOf('RUN git init --quiet');
+  assert.ok(copySource >= 0 && initialiseGit > copySource);
+  assert.match(dockerfile.slice(initialiseGit), /git add --force \.yarn\/patches/);
+
+  const directory = mkdtempSync(join(tmpdir(), 'harness-image-git-'));
+  try {
+    mkdirSync(join(directory, '.yarn/patches'), { recursive: true });
+    mkdirSync(join(directory, '.harness-build-self-check'));
+    writeFileSync(join(directory, '.gitignore'), '.harness-build-self-check/\n.yarn/patches/\n');
+    writeFileSync(join(directory, 'package.json'), '{}\n');
+    writeFileSync(join(directory, '.yarn/patches/report.patch'), 'synthetic patch\n');
+    writeFileSync(join(directory, '.harness-build-self-check/private.json'), 'synthetic private receipt\n');
+
+    const git = (args) => spawnSync('git', args, { cwd: directory, encoding: 'utf8' });
+    assert.equal(git(['init', '--quiet']).status, 0);
+    assert.equal(git(['add', '--all']).status, 0);
+    assert.equal(git(['add', '--force', '.yarn/patches']).status, 0);
+    assert.equal(git(['-c', 'user.name=HMCTS E2E image', '-c', 'user.email=hmcts-e2e-image@localhost',
+      '-c', 'commit.gpgsign=false', 'commit', '--quiet', '--message=Record standalone E2E image source']).status, 0);
+
+    assert.match(git(['rev-parse', 'HEAD']).stdout.trim(), /^[a-f0-9]{40}$/);
+    assert.equal(git(['status', '--porcelain']).stdout, '');
+    assert.equal(git(['ls-files', '--', '.harness-build-self-check']).stdout, '');
+    assert.equal(git(['ls-files', '--', '.yarn/patches/report.patch']).stdout.trim(), '.yarn/patches/report.patch');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('the Build lint command requires Harness support checks and preserves their failure before downstream checks', () => {
   const lint = JSON.parse(readFileSync('package.json', 'utf8')).scripts.lint;
   const directory = mkdtempSync(join(tmpdir(), 'harness-build-lint-'));

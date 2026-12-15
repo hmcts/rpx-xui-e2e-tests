@@ -7,6 +7,7 @@ RUN ln -sf ../lib/node_modules/corepack/dist/corepack.js /usr/local/bin/corepack
 
 # The harness uses Python to generate and verify synthetic CCD workbooks.
 RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+    git \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /rpx-xui-e2e-tests/
@@ -16,5 +17,14 @@ COPY .yarn/patches/ ./.yarn/patches/
 RUN yarn install --immutable
 
 COPY . .
+
+# Build source-bound Harness evidence without copying the host's Git metadata.
+RUN git init --quiet \
+    && git add --all \
+    && git add --force .yarn/patches \
+    && git -c user.name='HMCTS E2E image' \
+        -c user.email='hmcts-e2e-image@localhost' \
+        -c commit.gpgsign=false \
+        commit --quiet --message='Record standalone E2E image source'
 
 ENTRYPOINT ["/bin/bash", "-l", "-c"]
