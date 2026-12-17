@@ -2110,7 +2110,7 @@
         "Harness environment configuration diagnostics",
         "external UI configuration exposes the expected EXUI keys"
       ],
-      "purpose": "GET /external/config/ui returns 200 and exposes eight required configuration keys.",
+      "purpose": "GET /external/config/ui returns 200 and exposes seven required configuration keys.",
       "boundary": "GET diagnostic against the selected environment; AAT uses its reviewed profile. No per-service workflow, case or immutable-candidate release proof.",
       "steps": [
         {

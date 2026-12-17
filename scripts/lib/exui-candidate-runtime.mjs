@@ -47,6 +47,7 @@ export function candidateEnvironment(config, output, releaseScopeId) {
           PROVIDER_URL,
           "http://127.0.0.1:3102",
           "http://127.0.0.1:3103",
+          "http://pcs.example",
         ]
       : undefined,
   );

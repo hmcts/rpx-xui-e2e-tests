@@ -50,7 +50,7 @@ export const test = base.extend<{ routingAssets: void }>({
           url = new URL(request.url());
         if (url.origin === "http://127.0.0.1:3100") return route.continue();
         if (
-          url.origin === "http://127.0.0.1:3103" &&
+          url.origin === "http://pcs.example" &&
           request.method() === "GET" &&
           request.isNavigationRequest() &&
           request.frame().parentFrame() === null &&
@@ -58,8 +58,15 @@ export const test = base.extend<{ routingAssets: void }>({
             "/pcs-ui/cases/case-create/PCS/PCS/ext%3Arouting-create" &&
           url.searchParams.size === 1 &&
           url.searchParams.get("expected_sub") === "harness-supervisor"
-        )
-          return route.continue();
+        ) {
+          // The public-looking URL is intercepted before network egress; the
+          // isolated provider still records the real candidate redirect.
+          return route.fulfill({
+            response: await context.request.get(
+              `http://127.0.0.1:3103${url.pathname}${url.search}`,
+            ),
+          });
+        }
         if (
           url.origin === "http://127.0.0.1:3101" &&
           url.pathname === "/activity/cases/0/activity" &&

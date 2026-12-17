@@ -9,7 +9,7 @@ export const ROUTING_CONFIGURATION_MODE =
 export const ROUTING_ORIGINS = Object.freeze({
   central: "http://127.0.0.1:3101",
   noc: "http://127.0.0.1:3102",
-  ui: "http://127.0.0.1:3103",
+  ui: "http://pcs.example",
 });
 export const ROUTING_CASES = Object.freeze({
   a: "1111222233334444",

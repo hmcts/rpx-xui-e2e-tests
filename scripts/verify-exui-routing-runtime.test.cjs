@@ -26,7 +26,7 @@ test("support only: routing pilot has two narrow obligations and isolated fixed 
   );
 });
 
-test("support only: routing config preserves three origins and each omission removes only its owned property", async () => {
+test("support only: routing config preserves its server and browser destinations and each omission removes only its owned property", async () => {
   const { routingConfiguration } =
     await import("./lib/exui-routing-contract.mjs");
   const original = {
@@ -50,7 +50,7 @@ test("support only: routing config preserves three origins and each omission rem
   );
   assert.equal(
     baseline.decentralisedCaseTypeConfig.PCS.webUrl,
-    "http://127.0.0.1:3103/pcs-ui",
+    "http://pcs.example/pcs-ui",
   );
   assert.equal(baseline.services.ccd.other, "retained");
   assert.equal(original.decentralisedCaseTypeConfig.PCS.webUrl, "original");
@@ -65,12 +65,12 @@ test("support only: routing config preserves three origins and each omission rem
   assert.throws(() => routingConfiguration(original, "unknown"), /UNSUPPORTED/);
 });
 
-test("support only: other scopes reject routing origins while routing config can declare only its fixed loopback origins", async () => {
+test("support only: other scopes reject routing origins while routing config admits only its fixed synthetic destinations", async () => {
   const { candidateEnvironment } =
     await import("./lib/exui-candidate-runtime.mjs");
   const value = {
     destination: "http://127.0.0.1:3102/pcs-assignment",
-    browser: "http://127.0.0.1:3103/pcs-ui",
+    browser: "http://pcs.example/pcs-ui",
   };
   assert.throws(
     () => candidateEnvironment(value, "/diagnostics"),

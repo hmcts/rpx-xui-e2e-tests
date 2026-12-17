@@ -96,14 +96,12 @@ function buildLocalUiConfig() {
     headerConfig: config.headerConfig ?? "preview",
     hearingJurisdictionConfig: services.hearings ?? {},
     idamWeb: services.idam?.idamLoginUrl ?? "http://localhost:8091",
-    judicialBookingApi: services.judicialBookingApi ?? "http://localhost:8091",
     launchDarklyClientId: config.secrets?.rpx?.["launch-darkly-client-id"] ?? "local-ccd-srt",
     oAuthCallback: services.idam?.oauthCallbackUrl ?? "/oauth2/callback",
     oidcEnabled: features.oidcEnabled ?? true,
     paymentReturnUrl: services.payment_return_url ?? "http://localhost:8091",
     protocol: config.protocol ?? "http",
-    substantiveEnabled: features.substantiveRoleEnabled ?? true,
-    waWorkflowApi: services.waWorkflowApi ?? "http://localhost:8091"
+    substantiveEnabled: features.substantiveRoleEnabled ?? true
   };
 }
 

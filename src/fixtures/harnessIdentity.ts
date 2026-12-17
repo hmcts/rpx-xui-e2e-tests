@@ -28,20 +28,30 @@ export const test = base.extend<{ apiIdentity: void }>({
       for (const key of [
         "ccdGatewayUrl",
         "idamWeb",
-        "waWorkflowApi",
-        "judicialBookingApi",
         "paymentReturnUrl",
       ])
         expect(new URL(ui[key]).origin).toBe("http://127.0.0.1:3101");
+      expect(ui).not.toHaveProperty("waWorkflowApi");
+      expect(ui).not.toHaveProperty("judicialBookingApi");
       expect(ui.oAuthCallback).toBe("http://127.0.0.1:3100/oauth2/callback");
       if (manifest.releaseScopeId === "exui-decentralised-routing-pilot") {
         const configuration = JSON.parse(
           manifest.runtimeMetadata.routingUiConfiguration,
         ) as Record<string, unknown>;
+        const expectedBrowserCaseTypes = Object.fromEntries(
+          Object.entries(
+            configuration.decentralisedCaseTypeConfig as Record<
+              string,
+              { webUrl?: string }
+            >,
+          )
+            .filter(([, value]) => value.webUrl)
+            .map(([caseType, value]) => [caseType, { webUrl: value.webUrl }]),
+        );
         expect(
           ui.decentralisedCaseTypeConfig,
-          "real candidate effective case-type configuration",
-        ).toEqual(configuration.decentralisedCaseTypeConfig);
+          "real candidate browser-safe case-type configuration",
+        ).toEqual(expectedBrowserCaseTypes);
         expect(
           ui.decentralisedServiceMap,
           "real candidate effective service map",
