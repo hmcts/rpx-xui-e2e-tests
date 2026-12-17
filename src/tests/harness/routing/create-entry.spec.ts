@@ -47,7 +47,7 @@ test(
     });
 
     await expect(page).toHaveURL(
-      "http://127.0.0.1:3103/pcs-ui/cases/case-create/PCS/PCS/ext%3Arouting-create?expected_sub=harness-supervisor",
+      "http://pcs.example/pcs-ui/cases/case-create/PCS/PCS/ext%3Arouting-create?expected_sub=harness-supervisor",
     );
     await expect(page.locator("body")).toHaveText(
       "Synthetic PCS routing destination",
