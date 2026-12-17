@@ -37,7 +37,6 @@ const CONFIGURATION_UI_KEYS = [
   "protocol",
   "ccdGatewayUrl",
   "accessManagementEnabled",
-  "waWorkflowApi",
 ] as const;
 
 function expectStringArrayOnSuccess(

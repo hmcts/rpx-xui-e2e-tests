@@ -28,11 +28,11 @@ export const test = base.extend<{ apiIdentity: void }>({
       for (const key of [
         "ccdGatewayUrl",
         "idamWeb",
-        "waWorkflowApi",
-        "judicialBookingApi",
         "paymentReturnUrl",
       ])
         expect(new URL(ui[key]).origin).toBe("http://127.0.0.1:3101");
+      expect(ui).not.toHaveProperty("waWorkflowApi");
+      expect(ui).not.toHaveProperty("judicialBookingApi");
       expect(ui.oAuthCallback).toBe("http://127.0.0.1:3100/oauth2/callback");
       if (manifest.releaseScopeId === "exui-decentralised-routing-pilot") {
         const configuration = JSON.parse(

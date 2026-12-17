@@ -3218,7 +3218,7 @@
           "caseTypes": [
             "Not case-specific"
           ],
-          "behaviour": "GET /external/config/ui returns 200 and exposes eight required configuration keys.",
+          "behaviour": "GET /external/config/ui returns 200 and exposes seven required configuration keys.",
           "limits": "Live AAT GET diagnostic only, using the reviewed AAT profile; no per-service workflow, case or immutable-candidate release proof."
         }
       },
