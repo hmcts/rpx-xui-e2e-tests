@@ -66,11 +66,13 @@ export function classifyPinPullFailure(output, errorCode) {
   if (/toomanyrequests|rate limit|\b429\b/i.test(output)) return "RATE_LIMIT";
   if (/unauthorized|authentication required|access denied|forbidden|\b40[13]\b/i.test(output)) return "ACCESS_DENIED";
   if (/manifest unknown|no such manifest|manifest.*not found|\b404\b/i.test(output)) return "MANIFEST_UNAVAILABLE";
+  if (/\b(?:500|502|503|504)\b|internal server error|bad gateway|service unavailable|gateway timeout/i.test(output)) return "REGISTRY_UNAVAILABLE";
   if (/timed? out|deadline exceeded/i.test(output) || errorCode === "ETIMEDOUT") return "TIMEOUT";
   if (/proxyconnect|proxy error|proxy connection/i.test(output)) return "NETWORK_PROXY";
   if (/no such host|temporary failure in name resolution|name or service not known|dns lookup/i.test(output)) return "NETWORK_DNS";
   if (/x509|tls|certificate/i.test(output)) return "NETWORK_TLS";
   if (/connection refused|connection reset/i.test(output)) return "NETWORK_CONNECTION";
+  if (/unexpected eof|\beof\b|broken pipe/i.test(output)) return "NETWORK_CONNECTION";
   if (/connection|network/i.test(output)) return "NETWORK";
   return "UNKNOWN";
 }
@@ -87,6 +89,13 @@ function run(command, args, { cwd = ROOT, env = safeEnvironment(), ...options } 
     const output = `${result.stderr ?? ""}\n${result.stdout ?? ""}`;
     const pullCause = classifyPinPullFailure(output, result.error?.code);
     const code = command === "az" ? "NATIVE_REGISTRY_ACCESS_UNAVAILABLE" : command === "docker" && args[0] === "pull" ? `NATIVE_PINNED_IMAGE_PULL_FAILED_${pullCause}` : command === "docker" && args[0] === "login" ? "NATIVE_REGISTRY_LOGIN_FAILED" : "HARNESS_JENKINS_ASSURANCE_COMMAND_FAILED";
+    if (command === "docker" && args[0] === "pull") {
+      // Registry output can contain credentials or private URLs. Retain only a
+      // fixed classification and a fingerprint that correlates repeated failures.
+      const fingerprint = createHash("sha256").update(output).digest("hex").slice(0, 12);
+      const exit = Number.isInteger(result.status) ? result.status : "none";
+      console.warn(`[harness-assurance] pinned image pull failed: cause=${pullCause} exit=${exit} fingerprint=${fingerprint}`);
+    }
     throw new Error(code);
   }
   return result.stdout?.trim() ?? "";
@@ -225,8 +234,8 @@ export function provisionNativeImages(platform, { runCommand = run, latestIdam =
           break;
         } catch (error) {
           const reason = controlledFailureCode(error.message, "PINNED_IMAGE_PULL_FAILED_UNKNOWN");
-          if (attempt === 0 && /^NATIVE_PINNED_IMAGE_PULL_FAILED_NETWORK(?:_(?:DNS|TLS|CONNECTION|PROXY))?$/.test(reason)) {
-            console.warn(`[harness-assurance] retrying pinned ${pin.name} image pull after a network failure.`);
+          if (attempt === 0 && /^NATIVE_PINNED_IMAGE_PULL_FAILED_(?:NETWORK(?:_(?:DNS|TLS|CONNECTION|PROXY))?|TIMEOUT|RATE_LIMIT|REGISTRY_UNAVAILABLE|UNKNOWN)$/.test(reason)) {
+            console.warn(`[harness-assurance] retrying pinned ${pin.name} image pull after ${reason}.`);
             continue;
           }
           throw new Error(`NATIVE_${pin.name}_${reason}`);

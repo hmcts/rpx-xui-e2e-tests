@@ -239,7 +239,7 @@ test('AMD64 provisioning retries one registry network failure and stays blocked 
   const idamPin=ccdImagePins('linux/amd64').idam;
   assert(idamPin);
 
-  for(const [cause, recover] of [['NETWORK', true], ['NETWORK', false], ['NETWORK_DNS', true], ['NETWORK_TLS', false], ['NETWORK_CONNECTION', true], ['NETWORK_PROXY', false]]) {
+  for(const [cause, recover] of [['NETWORK', true], ['NETWORK', false], ['NETWORK_DNS', true], ['NETWORK_TLS', false], ['NETWORK_CONNECTION', true], ['NETWORK_PROXY', false], ['TIMEOUT', true], ['RATE_LIMIT', true], ['REGISTRY_UNAVAILABLE', true], ['UNKNOWN', true], ['UNKNOWN', false], ['ACCESS_DENIED', false], ['MANIFEST_UNAVAILABLE', false]]) {
     const present=new Set(),pulls=[];let failedOnce=false,authDirectory;
     const runCommand=(command,args,options={})=>{
       if(command==='az')return JSON.stringify({loginServer:'hmctsprod.azurecr.io',accessToken:'synthetic-private-registry-token'});
@@ -266,7 +266,7 @@ test('AMD64 provisioning retries one registry network failure and stays blocked 
 
     if(recover) provisionNativeImages('linux/amd64',{runCommand});
     else assert.throws(()=>provisionNativeImages('linux/amd64',{runCommand}), error => error.message === `NATIVE_IDAM_NATIVE_PINNED_IMAGE_PULL_FAILED_${cause}`);
-    assert.equal(pulls.filter(reference=>reference===idamPin.reference).length,2);
+    assert.equal(pulls.filter(reference=>reference===idamPin.reference).length,recover||!['ACCESS_DENIED','MANIFEST_UNAVAILABLE'].includes(cause)?2:1);
     assert(authDirectory);
     assert.equal(fs.existsSync(authDirectory),false);
     assert(pulls.every(reference=>/@sha256:[a-f0-9]{64}$/.test(reference)));
@@ -321,6 +321,8 @@ test('pin pull diagnostics expose only a fixed cause, never registry output', as
     ['manifest unknown: token=private', 'MANIFEST_UNAVAILABLE'],
     ['failed to resolve reference: no such manifest', 'MANIFEST_UNAVAILABLE'],
     ['context deadline exceeded: token=private', 'TIMEOUT'],
+    ['registry returned 503 Service Unavailable: token=private', 'REGISTRY_UNAVAILABLE'],
+    ['unexpected EOF while fetching layer: token=private', 'NETWORK_CONNECTION'],
     ['TLS connection failed: token=private', 'NETWORK_TLS'],
     ['token=private', 'UNKNOWN'],
   ]) assert.equal(classifyPinPullFailure(message), expected);

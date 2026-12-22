@@ -57,9 +57,9 @@ function assertDirectory(directory, allowMissing = false) {
 }
 const json = value => `${JSON.stringify(value, null, 2)}\n`;
 function explanation(value) {
-  const imagePull = value.reason.match(/^NATIVE_(API|BROWSER|BROWSERDONOR|DATA|DEFINITION|PROFILE|S2S|IDAM|DATABASE|CLIENT)_NATIVE_PINNED_IMAGE_PULL_FAILED_(NETWORK_DNS|NETWORK_TLS|NETWORK_CONNECTION|NETWORK_PROXY|NETWORK|RATE_LIMIT|ACCESS_DENIED|MANIFEST_UNAVAILABLE|TIMEOUT|UNKNOWN)$/);
+  const imagePull = value.reason.match(/^NATIVE_(API|BROWSER|BROWSERDONOR|DATA|DEFINITION|PROFILE|S2S|IDAM|DATABASE|CLIENT)_NATIVE_PINNED_IMAGE_PULL_FAILED_(NETWORK_DNS|NETWORK_TLS|NETWORK_CONNECTION|NETWORK_PROXY|NETWORK|RATE_LIMIT|ACCESS_DENIED|MANIFEST_UNAVAILABLE|TIMEOUT|REGISTRY_UNAVAILABLE|UNKNOWN)$/);
   if (imagePull) {
-    const causes = { NETWORK_DNS: 'name resolution failed', NETWORK_TLS: 'the secure connection failed', NETWORK_CONNECTION: 'the network connection failed', NETWORK_PROXY: 'the proxy connection failed', NETWORK: 'a network error was reported', RATE_LIMIT: 'the registry reported a rate limit', ACCESS_DENIED: 'the registry denied access', MANIFEST_UNAVAILABLE: 'the requested image manifest was unavailable', TIMEOUT: 'the pull timed out', UNKNOWN: 'the private output did not match a known cause' };
+    const causes = { NETWORK_DNS: 'name resolution failed', NETWORK_TLS: 'the secure connection failed', NETWORK_CONNECTION: 'the network connection failed', NETWORK_PROXY: 'the proxy connection failed', NETWORK: 'a network error was reported', RATE_LIMIT: 'the registry reported a rate limit', ACCESS_DENIED: 'the registry denied access', MANIFEST_UNAVAILABLE: 'the requested image manifest was unavailable', TIMEOUT: 'the pull timed out', REGISTRY_UNAVAILABLE: 'the registry or its gateway was unavailable', UNKNOWN: 'the private output did not match a known cause' };
     return `The pinned ${imagePull[1]} container image could not be pulled: ${causes[imagePull[2]]}. This is a classified startup failure, not a product assertion result.`;
   }
   return {
