@@ -159,7 +159,7 @@ test('CLI ensure creates only absent reports, preserving existing primary and re
 test('image pull cause is explained in plain language with no product failure claim', async t => {
   const { writeFailureReport } = await api;
   const directory = path.join(sandbox(t), 'failure');
-  for (const [cause, words] of [['NETWORK_DNS', 'name resolution failed'], ['ACCESS_DENIED', 'registry denied access'], ['MANIFEST_UNAVAILABLE', 'manifest was unavailable'], ['UNKNOWN', 'did not match a known cause']]) {
+  for (const [cause, words] of [['NETWORK_DNS', 'name resolution failed'], ['REGISTRY_UNAVAILABLE', 'registry or its gateway was unavailable'], ['ACCESS_DENIED', 'registry denied access'], ['MANIFEST_UNAVAILABLE', 'manifest was unavailable'], ['UNKNOWN', 'did not match a known cause']]) {
     const value = input();
     value.primary.child.reason = `NATIVE_DEFINITION_NATIVE_PINNED_IMAGE_PULL_FAILED_${cause}`;
     writeFailureReport(directory, value);

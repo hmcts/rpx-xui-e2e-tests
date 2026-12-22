@@ -21,11 +21,11 @@
     "reference": "hmctsprod.azurecr.io/ccd/user-profile-api@sha256:498e446e1d4b52e2ffab15cb2197404fda7f5875169b0cdbf6a877571f30865b"
   },
   "s2s": {
-    "indexDigest": "sha256:d7f2c7bb2d7b25f6cf6188aeb5fe89fd34a911bad50d4bffcb9ea9d9469349b5",
-    "manifestDigest": "sha256:f5bee834b3c05cc75ef7048bac921ee77ac91587b1c5a772088d5dd706b325d6",
-    "configDigest": "sha256:9f348e0bb39206379048f1dc57c923f10b45a4f5cab3d2c5baaae053b2769733",
+    "indexDigest": "sha256:22592722b0c61287ff3ced0a62ca69de22e3d96380f3e58dfda367d9f5218cf6",
+    "manifestDigest": "sha256:992c61c4485ca1045fd7fa100fad396493bfd41af689d886d816b2a40afa50d0",
+    "configDigest": "sha256:f5f59b7a1636c5d67e4138a5ff0864839bf9d08a2b7945fe03cd393ae4058810",
     "platform": "linux/amd64",
-    "reference": "hmctsprod.azurecr.io/rpe/service-auth-provider@sha256:f5bee834b3c05cc75ef7048bac921ee77ac91587b1c5a772088d5dd706b325d6"
+    "reference": "hmctsprod.azurecr.io/rpe/service-auth-provider@sha256:992c61c4485ca1045fd7fa100fad396493bfd41af689d886d816b2a40afa50d0"
   },
   "idam": {
     "indexDigest": "sha256:b8b2f764c74403c8d7085b7f49e4988fae935b3db97fee7708768fe5daf53650",
